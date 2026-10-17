@@ -22,6 +22,7 @@ vim.pack.add({
 	"https://github.com/JoosepAlviste/nvim-ts-context-commentstring",
 	"https://github.com/windwp/nvim-ts-autotag",
 	"https://github.com/axelvc/template-string.nvim",
+	"https://github.com/pmizio/typescript-tools.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	-- Explorer
 	"https://github.com/stevearc/oil.nvim",
@@ -88,6 +89,7 @@ packadd("plenary.nvim")
 packadd("nvim-ts-context-commentstring")
 packadd("nvim-ts-autotag")
 packadd("template-string.nvim")
+packadd("typescript-tools.nvim")
 packadd("oil.nvim")
 packadd("diffview.nvim")
 packadd("undotree")
