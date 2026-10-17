@@ -5,6 +5,7 @@ require("servers.gopls")
 require("servers.clangd")
 require("servers.tailwindcss")
 require("servers.ruby_lsp")
+require("servers.tsgo")
 vim.lsp.enable({
 	"lua_ls",
 	"pyright",
@@ -13,4 +14,5 @@ vim.lsp.enable({
 	"clangd",
 	"tailwindcss",
 	"ruby_lsp",
+	"tsgo",
 })
