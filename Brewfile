@@ -68,9 +68,6 @@ brew "redis"
 brew "ffmpeg"
 brew "vips"
 
-# Apps
-cask "claude-code"
-
 # Clipboard bridge for nvim. Only needed with a GUI session;
 # on headless boxes OSC 52 is used instead (see .zshrc).
 # brew "wl-clipboard"
