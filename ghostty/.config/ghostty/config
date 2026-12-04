@@ -2,7 +2,8 @@
 config-file = theme.conf
 
 # HackGen35 Console NF は Regular / Bold のみ配布。italic は ghostty の合成に任せる
-font-family = HackGen35 Console NF
+# font-family = HackGen35 Console NF
+font-family = FixedsysExcelsior Nerd Font
 font-size = 11.25
 
 # ssh 先に xterm-ghostty terminfo を自動インストールする
