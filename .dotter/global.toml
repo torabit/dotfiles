@@ -1,0 +1,38 @@
+# dotter の設定。パッケージごとに「リポジトリ内のパス = 配置先」を書く。
+# type = "symbolic" を明示する。既定の automatic は中身に {{ }} があるとテンプレート扱いで
+# コピーするため、vanadis の .in テンプレートや lua のテーブルがコピーされうる。
+# ディレクトリは recurse = true で中のファイルを 1 つずつリンクする。配置先のディレクトリは
+# 実ディレクトリになるので、vanadis などの生成物がリポジトリに書かれない。
+
+[zsh.files]
+"zsh/.zshrc" = { target = "~/.zshrc", type = "symbolic" }
+"zsh/.zprofile" = { target = "~/.zprofile", type = "symbolic" }
+"zsh/.zshenv" = { target = "~/.zshenv", type = "symbolic" }
+
+[git.files]
+"git/.gitconfig" = { target = "~/.gitconfig", type = "symbolic" }
+"git/.config/git" = { target = "~/.config/git", type = "symbolic", recurse = true }
+
+[bin.files]
+"bin/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
+
+[ghostty.files]
+"ghostty/.config/ghostty" = { target = "~/.config/ghostty", type = "symbolic", recurse = true }
+
+[herdr.files]
+"herdr/.config/herdr" = { target = "~/.config/herdr", type = "symbolic", recurse = true }
+
+[lazygit.files]
+"lazygit/.config/lazygit" = { target = "~/.config/lazygit", type = "symbolic", recurse = true }
+
+[mise.files]
+"mise/.config/mise" = { target = "~/.config/mise", type = "symbolic", recurse = true }
+
+[neovim.files]
+"neovim/.config/nvim" = { target = "~/.config/nvim", type = "symbolic", recurse = true }
+
+[rex.files]
+"rex/.config/rex" = { target = "~/.config/rex", type = "symbolic", recurse = true }
+
+[vanadis.files]
+"vanadis/.config/vanadis" = { target = "~/.config/vanadis", type = "symbolic", recurse = true }

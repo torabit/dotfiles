@@ -8,5 +8,10 @@ herdr/.config/herdr/plugins/github/
 neovim/.config/nvim/plugin/packer_compiled.lua
 **/*.local
 # *.local のパターンは * が空にマッチするので .local ディレクトリごと拾う。
-# ~/.local/bin へ stow するパッケージが丸ごと消えるため、ディレクトリだけ戻す。
+# ~/.local/bin へリンクするパッケージが丸ごと消えるため、ディレクトリだけ戻す。
 !**/.local/
+
+# dotter のマシンごとの選択と配置記録
+.dotter/local.toml
+.dotter/cache.toml
+.dotter/cache/

@@ -1,40 +1,51 @@
 # dotfiles
 My dotfiles
 
-配色は [vanadis](https://github.com/torabit/vanadis) が 1 つのパレットから生成する。
-生成物はコミットしていないので、`stow` した後に一度実行する必要がある。詳細は
-`docs/COLORS.md` を読む。
+Symlinks into `~` are managed with [dotter](https://github.com/SuperCuber/dotter).
+
+## Setup
 
 ```zsh
-stow --no-folding -t ~ -v vanadis
+brew bundle
+cd ~/ghq/github.com/torabit/dotfiles
+cp .dotter/local.example.toml .dotter/local.toml  # pick the packages for this machine
+dotter deploy
 vanadis apply papercolor-light
 ```
 
-bat / btop / herdr / hunk / starship は config 全体が生成物なので、dotfiles に
-パッケージを持たない。`vanadis apply` が `~/.config` へ直接書く。
+Colors are generated from a single palette by [vanadis](https://github.com/torabit/vanadis).
+Generated files are not committed, so run `vanadis apply` once after `dotter deploy`.
+See `docs/COLORS.md` for details.
 
-i use ```stow```
+bat / btop / herdr / hunk / starship have no package here for their colors, because their
+color configs are entirely generated. `vanadis apply` writes them directly into `~/.config`.
 
-# Usage
-in root dir
+## Config files
 
-リポジトリが `~/ghq` 配下にあるので `-t ~` でターゲットを明示する。省略すると
-親ディレクトリ (`~/ghq/github.com/torabit`) にリンクが張られる。
+| File | Tracked | Contents |
+| --- | --- | --- |
+| `.dotter/global.toml` | yes | Per package: "path in this repo = target path" |
+| `.dotter/local.toml` | no | Packages enabled on this machine |
+| `.dotter/cache.toml` | no | Record of the links dotter created |
 
-`--no-folding` はディレクトリ自体ではなく中のファイルを個別にリンクする。全パッケージで
-必須である。省くと `~/.config/bat` のようなパスがリポジトリを指す symlink になり、その下へ
-vanadis が生成物を書くとリポジトリの中身が書き換わる。stow 管理外のファイルを同じ
-ディレクトリに共存させることもできなくなる。
+Follow these two rules in `global.toml`:
 
-配色テンプレートの `.in` は `vanadis` パッケージにだけ置く。これはリンクする対象なので
-`--ignore='\.in$'` は付けない。
+- Always set `type = "symbolic"`. The default `automatic` type treats any file containing
+  `{{` as a template and deploys a copy instead of a symlink.
+- Set `recurse = true` on directories. Each file inside is linked individually, so the target
+  directory stays a real directory. Without it, the whole directory becomes a symlink, and
+  anything vanadis (or another tool) writes there ends up inside this repo.
 
-### create link
+## Usage
+
 ```zsh
-stow --no-folding -t ~ -v dirname
+dotter deploy             # create links; links in the cache but removed from config are deleted
+dotter deploy --dry-run   # only show what would happen
 ```
 
-### unlink
-```zsh
-stow -D -t ~ -v dirname
-```
+- Run `dotter deploy` after adding a file to the repo. Even under a `recurse = true`
+  directory, new files are not linked until the next deploy.
+- To drop a package, remove it from `local.toml` and run `dotter deploy`. Its links are removed.
+- If a different file already exists at a target, dotter skips it with an error. Inspect it,
+  then delete or move it aside. Do not use `--force`; it overwrites real files too.
+- dotter asks before removing empty directories. Pass `-y` when running non-interactively.

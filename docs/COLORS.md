@@ -4,18 +4,18 @@
 [vanadis](https://github.com/torabit/vanadis) がテンプレートから生成する。
 
 ```
-vanadis/.config/vanadis/     stow する。git 管理する
+vanadis/.config/vanadis/     dotter でリンクする。git 管理する
 ├── config.toml              [auto] [cycle] と [[targets]]
 ├── templates/<target>/      テンプレート
 └── themes/*.toml            パレット
 
-~/.config/<tool>/...         vanadis が生成する。stow しない。git 管理しない
+~/.config/<tool>/...         vanadis が生成する。リンクしない。git 管理しない
 ~/.claude/themes/            同上。Claude Code のカスタムテーマだけここ
 ~/.local/state/vanadis/      どのテーマを適用中か。git 管理しない
 ```
 
 生成物はリポジトリに入らない。テーマを切り替えても dotfiles に差分は出ない。
-逆に、vanadis を入れていないマシンでは stow しても色付きの config は手に入らない。
+逆に、vanadis を入れていないマシンでは dotter deploy しても色付きの config は手に入らない。
 
 ## 色を変える
 
@@ -79,7 +79,7 @@ vanadis cycle                   # [cycle] の順に 1 つ進める
 パーサは `name` / `base` / `overrides` しか読まないため、他のキーは無視される。
 
 型 B のツールは dotfiles にパッケージを持たない。config 全体が生成物なので、
-stow する対象が残らない。
+リンクする対象が残らない。
 
 **型 C（モードだけ渡す）**: Rex は配色をアプリの設定に持ち、ファイルから読まない。
 ライトとダークで別のテーマを選べるので、配色は Settings > Themes に一度だけ取り込み、
@@ -171,10 +171,10 @@ include 機構を持つなら型 A を選ぶ。手書き設定が生成物にな
    `.in` をテーマとして拾う
 2. `config.toml` に `[[targets]]` を足す。`output` は `~/.config/...` を指す
 3. `vanadis check <theme> --only <target>` が clean になるまでテンプレートを直す
-4. `stow --no-folding -t ~ vanadis` でテンプレートを張り直す
+4. `dotter deploy` でテンプレートをリンクする
 
-`output` がリポジトリの中に解決してはいけない。stow がディレクトリごと畳んで
-symlink にしていると (`--no-folding` を付けずに stow したパッケージ)、
+`output` がリポジトリの中に解決してはいけない。ディレクトリごとリポジトリへの
+symlink になっていると (`.dotter/global.toml` で `recurse = true` を付けていないディレクトリ)、
 `~/.config/bat/themes/x` のような普通のパスがリポジトリの中を指す。vanadis は
 生成物を rename で被せるので、そのままだとリポジトリが書き換わる。
 

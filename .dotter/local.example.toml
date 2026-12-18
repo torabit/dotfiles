@@ -1,0 +1,1 @@
+packages = ["zsh", "git", "bin", "ghostty", "herdr", "lazygit", "mise", "neovim", "rex", "vanadis"]
