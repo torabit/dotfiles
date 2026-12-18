@@ -81,6 +81,25 @@ vanadis cycle                   # [cycle] の順に 1 つ進める
 型 B のツールは dotfiles にパッケージを持たない。config 全体が生成物なので、
 stow する対象が残らない。
 
+**型 C（モードだけ渡す）**: Rex は配色をアプリの設定に持ち、ファイルから読まない。
+ライトとダークで別のテーマを選べるので、配色は Settings > Themes に一度だけ取り込み、
+切り替えでは表示モードだけを渡す。生成物は `{{meta.variant}}` を展開した 1 語である。
+
+| target | 生成物 | 読む側 |
+| --- | --- | --- |
+| rex | `~/.local/state/vanadis/rex-appearance` | reload が読み、`rex do client.appearance.switch_mode` に渡す |
+
+取り込みは `client.theme.import` で行う。同じファイルでも毎回別のテーマとして追加
+されるので、reload には入れない。パレットを変えたときは、次のように描画して取り込み
+直し、古いテーマを Settings から消す。
+
+```sh
+vanadis render templates/ghostty/theme.conf.in --theme papercolor-dark > /tmp/papercolor-dark.conf
+rex do client.theme.import path=/tmp/papercolor-dark.conf
+```
+
+`rex do` でアプリを操作するには、Settings > General > Remote Control が要る。
+
 ## 出力名にテーマ名を入れない
 
 bat と btop の生成物は `vanadis.tmTheme` と `vanadis.theme` である。btop はテーマ
@@ -110,6 +129,7 @@ Claude Code も同じ形にしてある。カスタムテーマは `~/.claude/th
 | zsh (fzf) | `exec zsh`。fzf は色を環境変数から読む | しない。vanadis は子プロセスなのでユーザのシェルを置き換えられない |
 | ghostty | `pkill -USR2 -x ghostty`。設定ファイルは監視しない。1.2 以降は SIGUSR2 で読み直す。他の signal は落とすので送らない | する |
 | nvim | 走っている nvim の socket へ貼り直しを投げる | する (`vanadis-reload-nvim`) |
+| rex | `rex do client.appearance.switch_mode`。Rex が起動していなければ何もしない | する |
 | btop / hunk / lazygit | 再起動 | コマンドが無い |
 
 ## 色ではない値もテーマに追随させる

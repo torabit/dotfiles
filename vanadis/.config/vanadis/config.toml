@@ -52,6 +52,16 @@ name = "herdr-thumbs"
 template = "templates/herdr/config.env.in"
 output = "~/.config/herdr/plugins/config/sd2k.thumbs/config.env"
 
+# Rex は配色をアプリの設定に持ち、ライトとダークで別のテーマを選べる。
+# 配色は Settings > Themes に一度だけ取り込んである (取り込みは同名でも毎回追加になる)。
+# 切り替えでは表示モードだけを渡す。生成物はモードの値 1 語で、reload がそれを読む。
+# Rex が起動していないときは何もしない。次回起動時は前回のモードのまま開く。
+[[targets]]
+name = "rex"
+template = "templates/rex/appearance.in"
+output = "~/.local/state/vanadis/rex-appearance"
+reload = ["sh", "-c", "pgrep -qx Rex || exit 0; rex do client.appearance.switch_mode mode=\"$(cat ~/.local/state/vanadis/rex-appearance)\""]
+
 [[targets]]
 name = "hunk"
 template = "templates/hunk/config.toml.in"
