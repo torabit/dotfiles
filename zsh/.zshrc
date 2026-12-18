@@ -122,9 +122,9 @@ export BAT_THEME='vanadis'
 # このホストにシステムテーマは無いので、追従の起点はクライアントしかない。
 #
 # 値は client-theme から取る。$LC_CLIENT_THEME を直接読んではいけない。zshrc は
-# 対話シェルのたびに走り、herdr が pane に spawn する zsh は server を起動した時点の
-# environ を継ぐので、そこの値は前のクライアントのものになる。client-theme は生きて
-# いる sshd セッションのうち最も新しいものから読む。
+# 対話シェルのたびに走り、Rex が block に spawn する zsh は sshd ではなく server
+# (systemd --user が起動する) の environ を継ぐので、そこにクライアントの値は届かない。
+# client-theme は生きている sshd セッションのうち最も新しいものから読む。
 #
 # 比べる相手は「前回追従した値」であって、今あたっているテーマではない。手で
 # vanadis cycle してもこのキャッシュは動かないため、次の pane 起動で巻き戻らない。
@@ -168,7 +168,6 @@ alias l='ll -aa'
 alias v='nvim'
 alias vi='nvim'
 alias vim='nvim'
-alias herdrs='herdr server reload-config'
 if (( $+commands[wl-copy] )); then
   alias clip='wl-copy'
 elif (( $+commands[xclip] )); then

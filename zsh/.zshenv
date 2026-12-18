@@ -1,7 +1,7 @@
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-# herdr は自分で更新し、その入り先は ~/.local/bin だけ。brew 版は置いていかれる。
-# `hr` の ssh は非対話で .zshrc を読まないため、ここに無いと server が古い方で立つ。
+# claude のように自己更新するツールと手書きのスクリプトは ~/.local/bin に入る。
+# 非対話の ssh や systemd 経由のシェルは .zshrc を読まないため、ここで足す。
 export PATH="$HOME/.local/bin:$PATH"
 
 # lazygit は後のファイルが前を上書きする形でマージする。テーマを分離しておく。
