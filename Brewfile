@@ -76,6 +76,7 @@ cask "gcloud-cli"
 cask "ghostty"
 cask "gitify"
 cask "macskk"
+cask "rex-app"
 cask "rubymine"
 cask "visual-studio-code"
 
