@@ -91,7 +91,13 @@ autoload -Uz add-zsh-hook
 add-zsh-hook preexec _vi_cursor_reset
 
 # ── Tools ────────────────────────────────────────────────────
-eval "$(mise activate zsh)"
+# Claude Code は起動時の PATH を固定して非対話で実行するため、cd で切り替える hook が効かない。
+# shims にして、実行のたびにそのディレクトリの .node-version から版を決める
+if [[ -n "$CLAUDECODE" ]]; then
+  eval "$(mise activate zsh --shims)"
+else
+  eval "$(mise activate zsh)"
+fi
 export FZF_DEFAULT_COMMAND='rg --files --hidden --smart-case --glob "!.git/*"'
 [ -s "$HOME/.config/zsh/palette.zsh" ] && source "$HOME/.config/zsh/palette.zsh"
 export BAT_THEME='vanadis'
