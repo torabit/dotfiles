@@ -6,6 +6,7 @@ pnpm = "10.34.5"
 bun = "1.4.5"    # telele が mise.local.toml で宣言していたが worktree に伝播しないため global へ
 "npm:eslint_d" = "latest"
 "npm:@fsouza/prettierd" = "latest"   # brew から移管。brew 版は node に依存していた
+"npm:cf" = "latest"   # Cloudflare の CLI
 
 # aqua backend (prebuilt binary, checksum verified)
 "aqua:cargo-bins/cargo-binstall" = "latest"
@@ -35,6 +36,7 @@ bun = "1.4.5"    # telele が mise.local.toml で宣言していたが worktree 
 "cargo:cargo-modules" = "latest"
 "cargo:flamegraph" = "latest"
 "cargo:cargo-chef" = "latest"
+"ubi:rust-cross/cargo-xwin" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "ruby", "rust"]
