@@ -7,6 +7,9 @@ rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+a>-", "pane.split", { direction = "down" })
 
+-- Copy mode (vi keys). The default is shift+cmd+c.
+rex.bind("ctrl+a>[", "pane.copy_mode.enter")
+
 -- Tab reordering
 rex.bind("ctrl+shift+left", "client.tab.move", { direction = "backward" })
 rex.bind("ctrl+shift+right", "client.tab.move", { direction = "forward" })
