@@ -29,18 +29,6 @@ name = "btop"
 template = "templates/btop/vanadis.theme.in"
 output = "~/.config/btop/themes/vanadis.theme"
 
-# herdr は 2 つの config を持つので name はツール名ではなく target の識別子。
-[[targets]]
-name = "herdr"
-template = "templates/herdr/config.toml.in"
-output = "~/.config/herdr/config.toml"
-reload = ["herdr", "server", "reload-config"]
-
-[[targets]]
-name = "herdr-thumbs"
-template = "templates/herdr/config.env.in"
-output = "~/.config/herdr/plugins/config/sd2k.thumbs/config.env"
-
 [[targets]]
 name = "hunk"
 template = "templates/hunk/config.toml.in"
