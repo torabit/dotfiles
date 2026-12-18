@@ -1,7 +1,7 @@
 require("copilot").setup({
 	copilot_node_command = { "mise", "x", "node@lts", "--", "node" },
 	suggestion = {
-		enabled = true,
+		enabled = false, -- 一時的に無効化
 		auto_trigger = true,
 		keymap = {
 			accept = "<Tab>",
