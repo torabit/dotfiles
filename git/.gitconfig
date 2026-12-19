@@ -24,3 +24,5 @@
 	cmd = hunk difftool \"$LOCAL\" \"$REMOTE\" \"$MERGED\"
 [ghq]
 	root = ~/ghq
+[init]
+	defaultBranch = main
