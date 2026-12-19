@@ -89,5 +89,4 @@ removed-emph = "#ffafaf"
 [text]
 delta-syntax-theme = "gruvbox-light"
 hunk-base = "github-light-default"
-herdr-base = "catppuccin-latte"
 nvim-base = "PaperColor"
