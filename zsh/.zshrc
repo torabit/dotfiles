@@ -2,19 +2,15 @@
 # ── Environment ──────────────────────────────────────────────
 export XDG_CONFIG_HOME="$HOME/.config"
 export EDITOR=nvim
-# 1Password SSH agent (ssh_config を読まないツール向け)
-export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-export HOMEBREW_PREFIX=/opt/homebrew
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# HOMEBREW_PREFIX と DOTFILES_OS は .zshenv が決める。
+eval "$(${HOMEBREW_PREFIX}/bin/brew shellenv)"
 
 # ── PATH ─────────────────────────────────────────────────────
+# .zshenv でも入れている。brew shellenv がこの上で brew を前に積むので、
+# 対話シェルで ~/.local/bin を brew より前に戻すためにここでもう一度置く。
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/go/bin:$PATH" # go install targets (gopls, staticcheck, ...)
 PATH=~/.console-ninja/.bin:$PATH
-export PNPM_HOME="/Users/toranosukeujike/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
 
 # ── Options ──────────────────────────────────────────────────
 setopt correct
@@ -42,7 +38,12 @@ zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.zsh/cache
 WORDCHARS=${WORDCHARS//\/[&.;]}
-fpath=(~/.zfunc ~/.zsh/completions $fpath)
+# brew の zsh 5.9.2 は既定の fpath に Cellar/zsh/5.9 を焼き込んでいるが、その
+# バージョンのディレクトリは存在しない。旧バージョンが Cellar に残っている間は
+# 解決できるため気づかないが、brew cleanup で消えた時点で compinit や
+# add-zsh-hook などの autoload 関数が一切引けなくなる。share/zsh/functions は
+# バージョンに依存しないので明示的に足す。
+fpath=(~/.zfunc ~/.zsh/completions ${HOMEBREW_PREFIX}/share/zsh/functions(N) $fpath)
 autoload -Uz compinit
 if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
   compinit
@@ -50,11 +51,24 @@ else
   compinit -C
 fi
 
+# bash 形式の補完 (complete -C) を使うツール向け。
+autoload -U +X bashcompinit && bashcompinit
+(( $+commands[aws_completer] )) && complete -C aws_completer aws
+# terraform 自身が COMP_LINE/COMP_POINT を読んで候補を返す。
+# terraform -install-autocomplete が書く Cellar の絶対パスは
+# バージョン更新で切れるため、PATH 上の名前で参照する。
+(( $+commands[terraform] )) && complete -o nospace -C terraform terraform
+
 # ── Plugins ──────────────────────────────────────────────────
-source ${HOMEBREW_PREFIX}/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
-source ${HOMEBREW_PREFIX}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source ${HOMEBREW_PREFIX}/opt/fzf/shell/key-bindings.zsh
-source ${HOMEBREW_PREFIX}/opt/fzf/shell/completion.zsh
+for _plugin in \
+  ${HOMEBREW_PREFIX}/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh \
+  ${HOMEBREW_PREFIX}/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  ${HOMEBREW_PREFIX}/opt/fzf/shell/key-bindings.zsh \
+  ${HOMEBREW_PREFIX}/opt/fzf/shell/completion.zsh
+do
+  [[ -r $_plugin ]] && source $_plugin
+done
+unset _plugin
 
 # ── Key bindings ─────────────────────────────────────────────
 KEYTIMEOUT=1
@@ -93,31 +107,39 @@ add-zsh-hook preexec _vi_cursor_reset
 # ── Tools ────────────────────────────────────────────────────
 # Claude Code は起動時の PATH を固定して非対話で実行するため、cd で切り替える hook が効かない。
 # shims にして、実行のたびにそのディレクトリの .node-version から版を決める
-if [[ -n "$CLAUDECODE" ]]; then
-  eval "$(mise activate zsh --shims)"
-else
-  eval "$(mise activate zsh)"
+if (( $+commands[mise] )); then
+  if [[ -n "$CLAUDECODE" ]]; then
+    eval "$(mise activate zsh --shims)"
+  else
+    eval "$(mise activate zsh)"
+  fi
 fi
 export FZF_DEFAULT_COMMAND='rg --files --hidden --smart-case --glob "!.git/*"'
-[ -s "$HOME/.config/zsh/palette.zsh" ] && source "$HOME/.config/zsh/palette.zsh"
+# fzf の色。vanadis が書くファイルを fzf 自身が起動のたびに読むので、テーマを
+# 切り替えても走っているシェルは触らなくてよい。変数は固定で、中身だけが動く。
+# FZF_DEFAULT_OPTS はファイルより後に適用されて勝つ。以前ここが色を export して
+# いた頃の値が exec zsh で引き継がれ続けるので、明示的に落とす。
+unset FZF_DEFAULT_OPTS
+export FZF_DEFAULT_OPTS_FILE="$HOME/.config/zsh/fzf.opts"
+# bat は tmTheme の中の name でテーマを選ぶ。vanadis が固定名を書くので、
+# テーマを切り替えてもここは動かない。
 export BAT_THEME='vanadis'
-[ -s "/Users/toranosukeujike/.bun/_bun" ] && source "/Users/toranosukeujike/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # ── Aliases ──────────────────────────────────────────────────
 alias ls='ls --color=auto'
-alias ll='eza -l -h -@ -mU --icons --git --time-style=long-iso --color=automatic --group-directories-first'
+alias ll='eza -l -h -@ -mU --icons --git --time-style=long-iso --color=auto --group-directories-first'
 alias l='ll -aa'
 alias v='nvim'
 alias vi='nvim'
 alias vim='nvim'
-alias herdrs='herdr server reload-config'
-# ssh 先の herdr へ繋ぐ。使い方は `hr lura`。
-# 通知音は client 側で鳴るため、ssh 先で herdr を立ち上げるのではなくこちらから繋ぐ。
-# --remote は既定で手元の keybinding を送るが、[[keys.command]] だけは送られない。
-# server を指定して ssh 先の config をそのまま使い、popup と plugin action を残す。
-alias hr='herdr --remote-keybindings server --remote'
-alias clip='pbcopy'
+alias dot='cd $(ghq root)/github.com/torabit/dotfiles'
 alias clearbuff="clear && printf '\e[3J'"
+# 端末で画像を見る。-f symbols を明示して、端末を変えても挙動が変わらないようにする。
+# 既定の auto は端末の申告で sixel などを選ぶが、Windows 版 Rio は sixel を描画しない
+# (raphamorim/rio#729) し、Alacritty は画像プロトコルを実装していない。文字で描くので粗い。
+alias img='chafa -f symbols'
+# clip は OS ごとに zsh/os/<os>.zsh が定義する。
 
 # ── Functions ────────────────────────────────────────────────
 function create() {
@@ -139,10 +161,14 @@ function cclaude() {
   cd "$dir" && claude
 }
 
+# ── OS ───────────────────────────────────────────────────────
+# OS ごとの差分。mise の後に読むので、mise で入れたツール (vanadis など) を呼べる。
+[[ -r $XDG_CONFIG_HOME/zsh/os/$DOTFILES_OS.zsh ]] && source $XDG_CONFIG_HOME/zsh/os/$DOTFILES_OS.zsh
+
 # ── Local overrides ─────────────────────────────────────────
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # ── Init (must be at the end of .zshrc) ─────────────────────
-eval "$(starship init zsh)"
-eval "$(zoxide init zsh)"
-eval "$(atuin init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"
