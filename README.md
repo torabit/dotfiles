@@ -61,6 +61,26 @@ A brew `tailscale` also shadows the apt one on `PATH`, and the CLI then warns th
 version differs from the daemon's. WSL is its own node, separate from the Windows host,
 and needs systemd enabled in `/etc/wsl.conf`.
 
+## AI agent CLIs
+
+Claude Code and Codex are not in the Brewfile. Install them with their official installers,
+which update themselves.
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+Both put the command in `~/.local/bin`. The installers append a `PATH` line to a shell
+profile only when `~/.local/bin` is missing from `PATH`. That profile is a link into this
+repository, so check `git status` afterwards.
+
+A Homebrew cask does not update until you run `brew upgrade`. Codex also keeps a
+background app-server daemon in `~/.codex/packages/` that updates itself. A brew-installed
+`codex` 0.165 against a 0.179 daemon failed at startup with "This conversation is
+read-only or unavailable". The standalone install updates the CLI and the daemon together
+(`codex update`). Their settings live in the private dotagents repository.
+
 ## Config files
 
 | File | Tracked | Contents |
