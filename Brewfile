@@ -134,7 +134,9 @@ if wsl
   brew "kubernetes-cli"
   brew "minikube"
 
-  cask "claude-code"
+  # Claude Code は brew に置かない。cask は自動更新せず、upgrade を打たないまま
+  # 2.1.236 で 116 リリース遅れた。native installer (claude.ai/install.sh) が入れる
+  # ~/.local/bin/claude は自分で更新する。バージョンはこのファイルの管理外になる。
 
   # クリップボードは Windows 側が持つ。WSL には X も Wayland も無いので
   # wl-clipboard と xclip は入れない。/mnt/c/Tools/win32yank/win32yank.exe が
