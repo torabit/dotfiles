@@ -45,6 +45,22 @@ See `docs/COLORS.md` for details.
 bat / hunk / starship have no package here for their colors, because their
 color configs are entirely generated. `vanadis apply` writes them directly into `~/.config`.
 
+## Tailscale
+
+Every machine runs Tailscale, but only macOS can install it from the Brewfile.
+
+| OS | Install |
+| --- | --- |
+| macOS | `cask "tailscale-app"` in the Brewfile |
+| Linux, WSL | `curl -fsSL https://tailscale.com/install.sh \| sh`, then `sudo tailscale up` |
+| Windows | `winget install Tailscale.Tailscale` |
+
+On Linux and WSL, use the official apt repository that `install.sh` adds, not brew.
+`tailscaled` runs as root under systemd, and the brew formula installs no unit for it.
+A brew `tailscale` also shadows the apt one on `PATH`, and the CLI then warns that its
+version differs from the daemon's. WSL is its own node, separate from the Windows host,
+and needs systemd enabled in `/etc/wsl.conf`.
+
 ## Config files
 
 | File | Tracked | Contents |

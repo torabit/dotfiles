@@ -29,7 +29,6 @@ brew "mise"
 brew "pre-commit"
 brew "ripgrep"
 brew "starship"
-brew "tailscale"
 brew "the_silver_searcher"
 brew "tree"
 brew "typos-cli"
@@ -84,6 +83,7 @@ if OS.mac?
   cask "macskk"
   cask "rex-app"
   cask "rubymine"
+  cask "tailscale-app" # Linux と Windows は Brewfile の外で入れる。README の Tailscale 節
   cask "visual-studio-code"
 
   vscode "apollographql.vscode-apollo"
