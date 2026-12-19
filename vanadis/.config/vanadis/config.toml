@@ -100,6 +100,14 @@ name = "zsh"
 template = "templates/zsh/fzf.opts.in"
 output = "~/.config/zsh/fzf.opts"
 
+# 適用中の variant を 1 語だけ書き出す。ssh 先へテーマを運ぶのに、シェルが fork
+# なしで読める形が要る。state.toml はテーマ名しか持たないので、そこから引くと
+# [auto] の逆引きになり、テーマを増やすたびに壊れる。
+[[targets]]
+name = "variant"
+template = "templates/zsh/variant.in"
+output = "~/.config/zsh/variant"
+
 # WSL 固有。Rio は Windows ネイティブアプリで Windows 側のファイルを読む。手書きの
 # rio/config.toml が theme = "vanadis" でこれを引く。生成物は色だけ。
 #

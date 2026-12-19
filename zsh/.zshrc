@@ -124,6 +124,22 @@ export FZF_DEFAULT_OPTS_FILE="$HOME/.config/zsh/fzf.opts"
 # bat は tmTheme の中の name でテーマを選ぶ。vanadis が固定名を書くので、
 # テーマを切り替えてもここは動かない。
 export BAT_THEME='vanadis'
+
+# ssh 先へ今のテーマを渡す。~/.ssh/config の `SendEnv LC_CLIENT_THEME` が運び、
+# 相手の sshd は既定の `AcceptEnv LC_*` で受ける。追従は相手の .zshrc がやる。
+#
+# 送る値は OS のモードではなく vanadis が適用済みの variant にする。端末の色も
+# vanadis の生成物なので、apply が着く前のモードを送ると、端末が dark のまま
+# 相手だけ light になる。
+#
+# prompt ごとに読み直す。起動済みのシェルは apply を知らないので、zshrc で 1 回
+# だけ読むと古い値が焼き付く。WSL では heimdallr が起きてから初回 apply が着く
+# までに間があり、開いた直後のシェルがその隙間を拾う。`$(<file)` は fork しない
+# ので prompt に載せてよい。
+_theme_variant_precmd() {
+  [ -r "$HOME/.config/zsh/variant" ] && export LC_CLIENT_THEME="$(<$HOME/.config/zsh/variant)"
+}
+add-zsh-hook precmd _theme_variant_precmd
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # ── Aliases ──────────────────────────────────────────────────
