@@ -3,7 +3,7 @@
 # PATH の解決順で brew 側が勝ち、ここでの固定が効かなくなる。
 node = "24.22.1"   # LTS Krypton
 ruby = "3.2.2"
-rust = "1.97.1"    # cargo-modules の最新が rustc 1.95 以上を要求するため 1.94.0 から更新
+rust = "1.98.1"    # vanadis 0.5.0 が rustc 1.98 以上を要求するため 1.97.1 から更新
 pnpm = "10.34.5"
 bun = "1.4.5"      # telele が mise.local.toml で宣言していたが worktree に伝播しないため global へ
 "npm:eslint_d" = "latest"
