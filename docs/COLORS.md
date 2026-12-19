@@ -109,8 +109,8 @@ bat はファイル名ではなく tmTheme 内の `name` でテーマを選ぶ�
 を書いてあるので、テーマを切り替えても `.zshrc` の `BAT_THEME` は追随させなくてよい。
 
 Claude Code も同じ形にしてある。カスタムテーマは `~/.claude/themes/<slug>.json` から
-読まれ、slug はファイル名である。dotclaude 側の `settings.json` は
-`"theme": "custom:vanadis"` を固定で持つので、テーマを切り替えても dotclaude に差分は
+読まれ、slug はファイル名である。dotagents 側の `settings.json` は
+`"theme": "custom:vanadis"` を固定で持つので、テーマを切り替えても dotagents に差分は
 出ない。テーマファイルの `base` に `{{meta.variant}}` が入るため、override していない
 キーは Claude Code の light / dark 既定に従う。`diff*Dimmed` と `*Shimmer` は対応する
 色がパレットに無いので base に任せている。
@@ -178,7 +178,7 @@ vanadis の管理外に置かれる。ポインタが既定値のままだと、
 | zsh (fzf) | `FZF_DEFAULT_OPTS_FILE` | `.zshrc` |
 | lazygit | `LG_CONFIG_FILE` にカンマ区切りで `theme.yml` を並べる | `.zshenv` |
 | nvim | `require("palette")` して `&background` と colorscheme に渡す | `lua/palette.lua` と `lua/plugins/colorscheme.lua` |
-| claude | `"theme": "custom:vanadis"` | dotclaude の `settings.json` |
+| claude | `"theme": "custom:vanadis"` | dotagents の `settings.json` |
 | btop | `color_theme = "vanadis"` | `btop/.config/btop/btop.conf` |
 
 btop は `.theme` を拡張子なしの名前でも照合するので、値は `vanadis` でよい。

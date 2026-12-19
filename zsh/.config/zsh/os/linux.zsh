@@ -1,6 +1,6 @@
 # ネイティブ Linux 固有。.zshrc が DOTFILES_OS=linux のときに読む。
 
-export PATH="$HOME/bin:$PATH" # dotclaude が配る client-os / client-theme
+export PATH="$HOME/bin:$PATH" # dotagents が配る client-os / client-theme
 export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
