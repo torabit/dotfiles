@@ -1,8 +1,15 @@
 [tools]
-node = "24.14.0"
+# node / pnpm / yarn / bun / prettierd は brew に置かない。brew と二重に持つと
+# PATH の解決順で brew 側が勝ち、ここでの固定が効かなくなる。
+node = "24.22.1"   # LTS Krypton
 ruby = "3.2.2"
-rust = "1.94.0"
+rust = "1.97.1"    # cargo-modules の最新が rustc 1.95 以上を要求するため 1.94.0 から更新
+pnpm = "10.34.5"
+bun = "1.4.5"      # telele が mise.local.toml で宣言していたが worktree に伝播しないため global へ
 "npm:eslint_d" = "latest"
+"npm:@fsouza/prettierd" = "latest"
+"npm:yarn" = "1.22.22"   # Yarn Classic のまま維持する
+"npm:cf" = "latest"      # Cloudflare の CLI
 
 # aqua backend (prebuilt binary, checksum verified)
 "aqua:cargo-bins/cargo-binstall" = "latest"
@@ -17,11 +24,20 @@ rust = "1.94.0"
 "github:bnjbvr/cargo-machete" = "latest"
 "github:obi1kenobi/cargo-semver-checks" = "latest"
 "github:crate-ci/cargo-release" = "latest"
+# 日本語文章の lint。crates.io にもあるが SudachiDict をビルド時に
+# 埋め込むため cargo backend だと重い。バイナリ実体は 212MB。
+"github:nwiizo/suiko" = "latest"
+
+# ubi backend
+"ubi:rust-cross/cargo-xwin" = "latest"
 
 # cargo backend (no prebuilt binary available)
 "cargo:bacon" = "latest"
 "cargo:cargo-nextest" = "latest"
-"cargo:sqlx-cli" = "latest"
+# 既定の native-tls は linuxbrew の openssl@3 にリンクするが、その libcrypto.so は
+# glibc 2.38 の __isoc23_strtol を参照しており rust-lld が
+# --no-allow-shlib-undefined で拒否する。rustls にすると openssl を経由しない。
+"cargo:sqlx-cli" = { version = "latest", default-features = false, features = "rustls,postgres,mysql,sqlite" }
 "cargo:cargo-expand" = "latest"
 "cargo:cargo-bloat" = "latest"
 "cargo:cargo-llvm-lines" = "latest"
@@ -29,6 +45,21 @@ rust = "1.94.0"
 "cargo:cargo-modules" = "latest"
 "cargo:flamegraph" = "latest"
 "cargo:cargo-chef" = "latest"
+# 自作の 2 つ。Homebrew には formula も tap も無いので Brewfile には書けない。
+# cargo-dist の prebuilt binary が GitHub release にあるので github backend でも入るが、
+# crates.io のほうが先に出る。release-plz がリリース PR のマージで crates.io へ publish
+# してタグを push し、GitHub release は dist がそのタグから後追いで作るため。
+#
+# 各ツールの config を 1 つのパレットから生成する。手順は docs/COLORS.md。
+"cargo:vanadis" = "latest"
+# システムの light/dark を監視して vanadis apply を走らせる。常駐させるのは WSL だけで、
+# unit は heimdallr/.config/systemd/user/heimdallr.service。
+"cargo:heimdallr" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "ruby", "rust"]
+
+# 自分のリポジトリの 2 つだけホールドを外す。minimum_release_age は上流の
+# リリースが差し替えられた場合に気付く猶予を作るための遅延で、自分が publish
+# 元なら買えるものが無い。既定のままだと `latest` が数日前のバージョンに落ちる。
+minimum_release_age_excludes = ["cargo:vanadis", "cargo:heimdallr"]

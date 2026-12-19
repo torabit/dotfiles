@@ -1,8 +1,17 @@
 [user]
 	name = torabit
 	email = torabit.humble@gmail.com
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
 [core]
 	pager = delta
+	quotepath = false
+	safecrlf = true
+	autocrlf = false
 [delta]
 	light = true
 	line-numbers = true
