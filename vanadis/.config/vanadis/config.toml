@@ -5,8 +5,8 @@
 # output は生成物であり、dotfiles リポジトリには置かない。リンクもコミットもしない。
 #
 # macOS、Linux、WSL で 1 つの config を共有する。ghostty と rex は macOS だけ、rio は
-# WSL だけのツールだが、vanadis は今のところ target を OS ごとに選べない
-# (torabit/vanadis#82)。対応するまでは全 target がどのマシンでも描画される。
+# WSL だけのツールなので platforms で絞る。platforms の無い target は全マシンで動く。
+# platforms は vanadis 0.4.1 以降が読む。0.4.0 以前は未知のキーとして config ごと拒否する。
 
 # vanadis apply --variant dark が引く表。テーマ名を直に書く場合は要らない。
 [auto]
@@ -43,6 +43,7 @@ name = "ghostty"
 template = "templates/ghostty/theme.conf.in"
 output = "~/.config/ghostty/theme.conf"
 reload = ["sh", "-c", "pkill -USR2 -x ghostty || [ $? -eq 1 ]"]
+platforms = ["macos"]
 
 # Rex は配色をアプリの設定に持ち、ライトとダークで別のテーマを選べる。
 # 配色は Settings > Themes に一度だけ取り込んである (取り込みは同名でも毎回追加になる)。
@@ -53,6 +54,7 @@ name = "rex"
 template = "templates/rex/appearance.in"
 output = "~/.local/state/vanadis/rex-appearance"
 reload = ["sh", "-c", "pgrep -qx Rex || exit 0; rex do client.appearance.switch_mode mode=\"$(cat ~/.local/state/vanadis/rex-appearance)\""]
+platforms = ["macos"]
 
 [[targets]]
 name = "hunk"
@@ -110,3 +112,4 @@ name = "rio"
 template = "templates/rio/theme.toml.in"
 output = "~/.config/rio/themes/vanadis.toml"
 reload = ["rio-sync"]
+platforms = ["wsl"]
