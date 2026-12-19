@@ -4,10 +4,21 @@
 # ディレクトリは recurse = true で中のファイルを 1 つずつリンクする。配置先のディレクトリは
 # 実ディレクトリになるので、vanadis などの生成物がリポジトリに書かれない。
 
+#
+# macOS、Linux、WSL で 1 本のブランチを共有する。共通のパッケージは全マシンで有効にし、
+# OS で配るファイル自体が違うものだけを別パッケージにする。どれを有効にするかは
+# .dotter/local.<os>.toml を local.toml へコピーして決める。
+# ファイルの中身で分かれるもの (zsh の OS 差分、nvim のクリップボードなど) は、
+# 全マシンに配って実行時に判定する。
+
+# ── 共通 ────────────────────────────────────────────────────
+
+# zsh/.config/zsh/os/ は全 OS 分を配る。.zshrc が自分の OS の分だけ読む。
 [zsh.files]
 "zsh/.zshrc" = { target = "~/.zshrc", type = "symbolic" }
 "zsh/.zprofile" = { target = "~/.zprofile", type = "symbolic" }
 "zsh/.zshenv" = { target = "~/.zshenv", type = "symbolic" }
+"zsh/.config/zsh" = { target = "~/.config/zsh", type = "symbolic", recurse = true }
 
 [git.files]
 "git/.gitconfig" = { target = "~/.gitconfig", type = "symbolic" }
@@ -16,11 +27,8 @@
 [bin.files]
 "bin/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
 
-[ghostty.files]
-"ghostty/.config/ghostty" = { target = "~/.config/ghostty", type = "symbolic", recurse = true }
-
-[herdr.files]
-"herdr/.config/herdr" = { target = "~/.config/herdr", type = "symbolic", recurse = true }
+[btop.files]
+"btop/.config/btop" = { target = "~/.config/btop", type = "symbolic", recurse = true }
 
 [lazygit.files]
 "lazygit/.config/lazygit" = { target = "~/.config/lazygit", type = "symbolic", recurse = true }
@@ -31,8 +39,23 @@
 [neovim.files]
 "neovim/.config/nvim" = { target = "~/.config/nvim", type = "symbolic", recurse = true }
 
+[vanadis.files]
+"vanadis/.config/vanadis" = { target = "~/.config/vanadis", type = "symbolic", recurse = true }
+
+# ── macOS ───────────────────────────────────────────────────
+
+[ghostty.files]
+"ghostty/.config/ghostty" = { target = "~/.config/ghostty", type = "symbolic", recurse = true }
+
+# Rex の client。Linux は server を動かす予定で、設定はまだ無い。
 [rex.files]
 "rex/.config/rex" = { target = "~/.config/rex", type = "symbolic", recurse = true }
 
-[vanadis.files]
-"vanadis/.config/vanadis" = { target = "~/.config/vanadis", type = "symbolic", recurse = true }
+# ── WSL ─────────────────────────────────────────────────────
+
+# Windows 側を触るスクリプト。rio-sync は vanadis の rio target が reload で呼ぶ。
+[bin-wsl.files]
+"bin-wsl/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
+
+[heimdallr.files]
+"heimdallr/.config/systemd/user" = { target = "~/.config/systemd/user", type = "symbolic", recurse = true }

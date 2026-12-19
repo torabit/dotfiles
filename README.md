@@ -2,22 +2,47 @@
 My dotfiles
 
 Symlinks into `~` are managed with [dotter](https://github.com/SuperCuber/dotter).
+One branch (`main`) serves macOS, native Linux and WSL.
 
 ## Setup
 
 ```zsh
-brew bundle
+ghq get git@github.com:torabit/dotfiles.git
 cd ~/ghq/github.com/torabit/dotfiles
-cp .dotter/local.example.toml .dotter/local.toml  # pick the packages for this machine
-dotter deploy
+brew bundle
+cp .dotter/local.darwin.toml .dotter/local.toml  # or local.linux.toml / local.wsl.toml
+dotter deploy -y
+mise install
 vanadis apply papercolor-light
 ```
+
+Machine-specific values go in `~/.zshrc.local`, which is not tracked. On macOS this holds
+the 1Password SSH agent socket:
+
+```zsh
+export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+```
+
+On WSL, enable the theme follower once: `systemctl --user enable --now heimdallr`.
+
+## OS differences
+
+| Kind | Where |
+| --- | --- |
+| Files that only one OS needs (ghostty, rex, WSL scripts, heimdallr unit) | dotter packages, picked in `.dotter/local.<os>.toml` |
+| zsh | `.zshenv` sets `DOTFILES_OS` (`darwin` / `linux` / `wsl`). `.zshrc` sources `~/.config/zsh/os/$DOTFILES_OS.zsh` |
+| nvim | checked at runtime with `vim.fn.has("mac")` / `has("wsl")` |
+| Brewfile | `if OS.mac?` / `if OS.linux?` / `if wsl` blocks |
+| Values that differ per machine | `~/.zshrc.local`, `~/.zprofile.local`, `~/.zshenv.local` |
+
+Rio (WSL) is a Windows app. `rio/config.toml` is not linked by dotter; `rio-sync` copies it
+to `%LOCALAPPDATA%\rio\`. See `docs/COLORS.md`.
 
 Colors are generated from a single palette by [vanadis](https://github.com/torabit/vanadis).
 Generated files are not committed, so run `vanadis apply` once after `dotter deploy`.
 See `docs/COLORS.md` for details.
 
-bat / btop / herdr / hunk / starship have no package here for their colors, because their
+bat / hunk / starship have no package here for their colors, because their
 color configs are entirely generated. `vanadis apply` writes them directly into `~/.config`.
 
 ## Config files
@@ -25,6 +50,7 @@ color configs are entirely generated. `vanadis apply` writes them directly into 
 | File | Tracked | Contents |
 | --- | --- | --- |
 | `.dotter/global.toml` | yes | Per package: "path in this repo = target path" |
+| `.dotter/local.<os>.toml` | yes | Package list for each OS, copied to `local.toml` |
 | `.dotter/local.toml` | no | Packages enabled on this machine |
 | `.dotter/cache.toml` | no | Record of the links dotter created |
 
