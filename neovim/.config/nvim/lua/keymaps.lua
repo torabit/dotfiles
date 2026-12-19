@@ -95,9 +95,17 @@ vim.keymap.set("n", "<leader>pv", function()
 	else
 		file = resolve_asset_import_under_cursor() or vim.fn.expand("%:p"):gsub("^%w+://", "")
 	end
-	if file and file:match("%.[a-zA-Z]+$") then
-		vim.fn.jobstart({ "qlmanage", "-p", file })
-	else
+	if not (file and file:match("%.[a-zA-Z]+$")) then
 		vim.notify("No previewable file", vim.log.levels.WARN)
+		return
 	end
-end, { desc = "Preview file with Quick Look" })
+	-- macOS は Quick Look で開く。WSL には xdg-open が無く、wslview (wslu) が
+	-- Windows の既定アプリへ渡す。パス変換も wslview が行う。
+	if vim.fn.has("mac") == 1 then
+		vim.fn.jobstart({ "qlmanage", "-p", file })
+	elseif vim.fn.has("wsl") == 1 then
+		vim.fn.jobstart({ "wslview", file })
+	else
+		vim.fn.jobstart({ "xdg-open", file })
+	end
+end, { desc = "Preview file" })

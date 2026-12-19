@@ -63,6 +63,44 @@ vim.opt.clipboard:append("unnamedplus") -- use system clipboard
 vim.opt.modifiable = true -- allow buffer modifications
 vim.opt.encoding = "utf-8" -- set encoding
 
+-- macOS は nvim が pbcopy を自分で見つけるので、ここでは何も決めない。
+--
+-- WSL はクリップボードを Windows 側が持つ。X も Wayland も無いので wl-copy と
+-- xclip は使えない。win32yank が読みと書きの両方を橋渡しする。
+--
+-- それ以外で X/Wayland のツールが無い (headless や SSH) ときは OSC 52 で書く。
+-- ほとんどの端末が OSC 52 の読みを拒むので、貼り付けは最後の yank を返す。
+local win32yank = "/mnt/c/Tools/win32yank/win32yank.exe"
+if vim.fn.has("wsl") == 1 and vim.fn.executable(win32yank) == 1 then
+	vim.g.clipboard = {
+		name = "win32yank-wsl",
+		copy = {
+			["+"] = win32yank .. " -i --crlf",
+			["*"] = win32yank .. " -i --crlf",
+		},
+		paste = {
+			["+"] = win32yank .. " -o --lf",
+			["*"] = win32yank .. " -o --lf",
+		},
+		cache_enabled = true,
+	}
+elseif
+	vim.fn.has("mac") == 0
+	and vim.fn.executable("wl-copy") == 0
+	and vim.fn.executable("xclip") == 0
+	and vim.fn.executable("xsel") == 0
+then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local function paste()
+		return vim.split(vim.fn.getreg('"'), "\n")
+	end
+	vim.g.clipboard = {
+		name = "OSC 52",
+		copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+		paste = { ["+"] = paste, ["*"] = paste },
+	}
+end
+
 vim.opt.guicursor =
 	"n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50,a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor,sm:block-blinkwait175-blinkoff150-blinkon175" -- cursor blinking and settings
 

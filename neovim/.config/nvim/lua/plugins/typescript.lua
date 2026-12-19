@@ -15,7 +15,13 @@ function TsserverProvider:get_tsconfig_path()
 	return _orig_get_tsconfig(self)
 end
 
+-- tsgo を使うプロジェクトは servers/tsgo.lua が受け持つ
 require("typescript-tools").setup({
+	root_dir = function(bufnr, on_dir)
+		if not require("tsgo").find(vim.api.nvim_buf_get_name(bufnr)) then
+			on_dir(require("typescript-tools.utils").get_root_dir(bufnr))
+		end
+	end,
 	settings = {
 		tsserver_plugins = {
 			"@styled/typescript-styled-plugin",
