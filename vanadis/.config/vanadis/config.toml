@@ -6,7 +6,7 @@
 #
 # macOS、Linux、WSL で 1 つの config を共有する。ghostty と rex は macOS だけ、rio は
 # WSL だけのツールなので platforms で絞る。platforms の無い target は全マシンで動く。
-# platforms は vanadis 0.4.1 以降が読む。0.4.0 以前は未知のキーとして config ごと拒否する。
+# platforms は vanadis 0.5.0 以降が読む。0.4 以前は未知のキーとして config ごと拒否する。
 
 # vanadis apply --variant dark が引く表。テーマ名を直に書く場合は要らない。
 [auto]
