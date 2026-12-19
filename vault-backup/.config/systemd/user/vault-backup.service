@@ -1,0 +1,15 @@
+[Unit]
+Description=vault を GitHub へ push する
+
+[Service]
+Type=oneshot
+
+# systemd の user PATH は素のシステム既定で、linuxbrew が入っていない。git も gh も
+# そこに住む。heimdallr.service と同じ理由で明示する。
+#
+# gh は git から credential helper として呼ばれる。~/.gitconfig が絶対パスで指して
+# いるので PATH に無くても解決するが、helper の書き方が変わったときに黙って
+# 認証が通らなくなるのを避けるため入れておく。
+Environment=PATH=/home/linuxbrew/.linuxbrew/bin:%h/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+ExecStart=%h/.local/bin/vault-backup

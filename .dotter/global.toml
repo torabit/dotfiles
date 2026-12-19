@@ -59,3 +59,10 @@
 
 [heimdallr.files]
 "heimdallr/.config/systemd/user" = { target = "~/.config/systemd/user", type = "symbolic", recurse = true }
+
+# vault を GitHub へ push する timer。LiveSync とは独立した経路で、同期ではなく
+# 履歴と退避を担う。unit は systemd の user PATH に linuxbrew が無いので PATH を
+# 自前で持つ。今は WSL でだけ動かしている。
+[vault-backup.files]
+"vault-backup/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
+"vault-backup/.config/systemd/user" = { target = "~/.config/systemd/user", type = "symbolic", recurse = true }

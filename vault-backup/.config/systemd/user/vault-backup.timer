@@ -1,0 +1,13 @@
+[Unit]
+Description=vault のバックアップを 1 日 2 回走らせる
+
+[Timer]
+OnCalendar=09:00
+OnCalendar=21:00
+
+# WSL は Windows を閉じると止まる。止まっている間に来た回を、次に起きたとき実行する。
+# cron にこれが無いので systemd timer を選んだ。cron は落ちた回をそのまま捨てる。
+Persistent=true
+
+[Install]
+WantedBy=timers.target

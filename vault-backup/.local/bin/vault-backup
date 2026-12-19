@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#
+# vault を GitHub へ push する。LiveSync とは独立したバックアップ経路。
+#
+# 同期そのものは LiveSync が CouchDB 経由でやる。git が担うのは履歴と退避であって
+# 同期機構ではない。経緯は vault の notes/同期を LiveSync で組む理由.md にある。
+#
+# 変更が無ければ何もしない。空コミットを積むと、あとから履歴を追うときに
+# 実際の編集がノイズに埋もれる。
+#
+# push が fast-forward できないとき、pull も rebase もせずに失敗で止める。
+# 稼働中の vault でバックグラウンドの rebase が競合して途中停止すると、作業ツリーが
+# 中途半端な状態のまま Obsidian に使われ続ける。人が見て直すほうが安い。
+# 失敗は systemd が記録するので `systemctl --user status vault-backup` で分かる。
+#
+# 認証は gh の credential helper が持つトークンに依存する。~/.gitconfig が
+# 絶対パスで helper を指しているので PATH には依存しない。トークンが切れると
+# push が失敗して止まる。これも systemd 側に残る。
+
+set -euo pipefail
+
+VAULT="${VAULT_DIR:-$HOME/vault}"
+
+cd "$VAULT"
+
+if [ -z "$(git status --porcelain)" ]; then
+	echo "変更なし。何もしない。"
+	exit 0
+fi
+
+git add -A
+git commit -q -m "chore: 定期バックアップ $(date '+%Y-%m-%d %H:%M')"
+echo "コミットした: $(git log -1 --oneline)"
+
+git push origin HEAD
+echo "push した"
