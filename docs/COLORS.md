@@ -58,7 +58,6 @@ vanadis cycle                   # [cycle] の順に 1 つ進める
 | nvim | `~/.config/nvim/lua/vanadis.lua` | 手書きの `lua/palette.lua` だけが読む |
 | zsh | `~/.config/zsh/fzf.opts` | `.zshrc` の `FZF_DEFAULT_OPTS_FILE` が指す |
 | lazygit | `~/.config/lazygit/theme.yml` | `LG_CONFIG_FILE` で `config.yml` とマージ |
-| ghostty (macOS) | `~/.config/ghostty/theme.conf` | `config` の `config-file = theme.conf` |
 | rio (WSL) | `~/.config/rio/themes/vanadis.toml` | `rio/config.toml` が `theme = "vanadis"` で引く |
 
 **型 B（全文生成）**: ファイル全体が生成される。ツールに include 機構が無いか、
@@ -93,7 +92,7 @@ vanadis cycle                   # [cycle] の順に 1 つ進める
 直し、古いテーマを Settings から消す。
 
 ```sh
-vanadis render templates/ghostty/theme.conf.in --theme papercolor-dark > /tmp/papercolor-dark.conf
+vanadis render templates/rex/theme.conf.in --theme papercolor-dark > /tmp/papercolor-dark.conf
 rex do client.theme.import path=/tmp/papercolor-dark.conf
 ```
 
@@ -130,7 +129,6 @@ Claude Code も同じ形にしてある。カスタムテーマは `~/.claude/th
 | starship | 次のプロンプトで反映される | 走らせるものが無い |
 | claude | テーマディレクトリを監視している様子。効かなければ再起動 | 未確認のため空にしてある |
 | zsh (fzf) | 次に fzf を起動したとき。`FZF_DEFAULT_OPTS_FILE` を毎回読む | 走らせるものが無い |
-| ghostty | `pkill -USR2 -x ghostty`。設定ファイルは監視しない。1.2 以降は SIGUSR2 で読み直す。他の signal は落とすので送らない | する |
 | nvim | 走っている nvim の socket へ貼り直しを投げる | する (`vanadis-reload-nvim`) |
 | rex | `rex do client.appearance.switch_mode`。Rex が起動していなければ何もしない | する |
 | rio | `rio-sync` で Windows 側へコピー。Rio が保存を検知して再読み込みする | する |

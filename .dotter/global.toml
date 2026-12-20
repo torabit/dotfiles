@@ -44,9 +44,6 @@
 
 # ── macOS ───────────────────────────────────────────────────
 
-[ghostty.files]
-"ghostty/.config/ghostty" = { target = "~/.config/ghostty", type = "symbolic", recurse = true }
-
 # Rex の client。Linux は server を動かす予定で、設定はまだ無い。
 [rex.files]
 "rex/.config/rex" = { target = "~/.config/rex", type = "symbolic", recurse = true }

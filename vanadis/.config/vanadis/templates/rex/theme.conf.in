@@ -1,4 +1,4 @@
-# 生成物。編集は vanadis の templates/ghostty/theme.conf.in を直す。
+# 生成物。編集は vanadis の templates/rex/theme.conf.in を直す。
 
 background = {{role.bg}}
 foreground = {{role.fg}}
