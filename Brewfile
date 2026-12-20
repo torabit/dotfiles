@@ -73,17 +73,19 @@ go "github.com/pseudomuto/protoc-gen-doc/cmd/protoc-gen-doc"
 go "honnef.co/go/tools/cmd/staticcheck"
 
 if OS.mac?
-  brew "neovim", args: ["HEAD"]
+  brew "neovim"
   brew "pam-reattach"
 
-  cask "cursor"
+  cask "1password"
   cask "gcloud-cli"
   cask "ghostty"
   cask "gitify"
+  cask "google-chrome"
+  cask "hyperkey"
   cask "macskk"
   cask "rex-app"
-  cask "rubymine"
   cask "tailscale-app" # Linux と Windows は Brewfile の外で入れる。README の Tailscale 節
+  cask "tinycast"
   cask "visual-studio-code"
 
   vscode "apollographql.vscode-apollo"
@@ -92,8 +94,6 @@ if OS.mac?
   vscode "dbaeumer.vscode-eslint"
   vscode "eamodio.gitlens"
   vscode "esbenp.prettier-vscode"
-  vscode "github.copilot"
-  vscode "github.copilot-chat"
   vscode "graphql.vscode-graphql"
   vscode "graphql.vscode-graphql-syntax"
   vscode "hediet.vscode-drawio"
@@ -104,7 +104,6 @@ if OS.mac?
   vscode "ms-vsliveshare.vsliveshare"
   vscode "orta.vscode-jest"
   vscode "pkief.material-icon-theme"
-  vscode "rooveterinaryinc.roo-cline"
   vscode "rozbo.papercolor-vscode"
   vscode "shopify.ruby-lsp"
   vscode "styled-components.vscode-styled-components"
