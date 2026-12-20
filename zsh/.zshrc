@@ -81,6 +81,9 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey -M viins '^G'   edit-command-line  # 既定の list-expand を置き換え
 bindkey -M vicmd '^G'   edit-command-line
+# vi の挿入モードは ^K が未割り当てで、^U は挿入開始位置より前を消せない。emacs モードに寄せる。
+bindkey -M viins '^K' kill-line
+bindkey -M viins '^U' backward-kill-line
 
 # vi のモードはプロンプト記号ではなくカーソル形状で示す。starship は zsh の visual
 # mode を判別できず (starship#6390)、記号を出すには再描画のたびに starship と
