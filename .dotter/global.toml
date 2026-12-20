@@ -48,6 +48,10 @@
 [rex.files]
 "rex/.config/rex" = { target = "~/.config/rex", type = "symbolic", recurse = true }
 
+# 設定は Tinycast の「Sync settings file」で読み書きされる。GUI での変更もこのリポジトリに入る。
+[tinycast.files]
+"tinycast/.config/tinycast/settings.json" = { target = "~/.config/tinycast/settings.json", type = "symbolic" }
+
 # ── WSL ─────────────────────────────────────────────────────
 
 # Windows 側を触るスクリプト。rio-sync は vanadis の rio target が reload で呼ぶ。

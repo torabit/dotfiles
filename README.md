@@ -29,7 +29,7 @@ On WSL, enable the theme follower once: `systemctl --user enable --now heimdallr
 
 | Kind | Where |
 | --- | --- |
-| Files that only one OS needs (rex, WSL scripts, heimdallr unit) | dotter packages, picked in `.dotter/local.<os>.toml` |
+| Files that only one OS needs (rex, tinycast, WSL scripts, heimdallr unit) | dotter packages, picked in `.dotter/local.<os>.toml` |
 | zsh | `.zshenv` sets `DOTFILES_OS` (`darwin` / `linux` / `wsl`). `.zshrc` sources `~/.config/zsh/os/$DOTFILES_OS.zsh` |
 | nvim | checked at runtime with `vim.fn.has("mac")` / `has("wsl")` |
 | Brewfile | `if OS.mac?` / `if OS.linux?` / `if wsl` blocks |
