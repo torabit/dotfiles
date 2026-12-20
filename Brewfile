@@ -78,7 +78,6 @@ if OS.mac?
 
   cask "1password"
   cask "gcloud-cli"
-  cask "ghostty"
   cask "gitify"
   cask "google-chrome"
   cask "hyperkey"

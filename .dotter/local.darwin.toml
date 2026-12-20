@@ -1,2 +1,2 @@
 # macOS 用。cp .dotter/local.darwin.toml .dotter/local.toml してから dotter deploy -y する。
-packages = ["zsh", "git", "bin", "btop", "lazygit", "mise", "neovim", "vanadis", "ghostty", "rex"]
+packages = ["zsh", "git", "bin", "btop", "lazygit", "mise", "neovim", "vanadis", "rex"]
