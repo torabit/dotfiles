@@ -22,10 +22,12 @@ rex.bind("ctrl+a>ctrl+l", "pane.resize", { direction = "right" })
 
 -- Pane focus
 rex.bind("ctrl+a>h", "pane.focus", { direction = "left" })
-rex.bind("alt+h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
-rex.bind("alt+j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
-rex.bind("alt+k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
-rex.bind("alt+l", "pane.focus", { direction = "right" })
+
+-- ctrl+alt+shift は Hyperkey が送る修飾キー (Include shift を on、Command を off)。
+rex.bind("ctrl+alt+shift+h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+alt+shift+j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+alt+shift+k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+alt+shift+l", "pane.focus", { direction = "right" })
