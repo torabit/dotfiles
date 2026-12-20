@@ -24,12 +24,10 @@ bun = "1.4.5"      # telele が mise.local.toml で宣言していたが worktre
 "github:bnjbvr/cargo-machete" = "latest"
 "github:obi1kenobi/cargo-semver-checks" = "latest"
 "github:crate-ci/cargo-release" = "latest"
+"github:rust-cross/cargo-xwin" = "latest"
 # 日本語文章の lint。crates.io にもあるが SudachiDict をビルド時に
 # 埋め込むため cargo backend だと重い。バイナリ実体は 212MB。
 "github:nwiizo/suiko" = "latest"
-
-# ubi backend
-"ubi:rust-cross/cargo-xwin" = "latest"
 
 # cargo backend (no prebuilt binary available)
 "cargo:bacon" = "latest"
