@@ -82,7 +82,10 @@ if OS.mac?
   cask "google-chrome"
   cask "hyperkey"
   cask "macskk"
+  cask "obsidian"
+  cask "orbstack"
   cask "rex-app"
+  cask "slack"
   cask "tailscale-app" # Linux と Windows は Brewfile の外で入れる。README の Tailscale 節
   cask "tinycast"
   cask "visual-studio-code"
