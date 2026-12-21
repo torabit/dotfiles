@@ -7,6 +7,7 @@ tap "bufbuild/buf"
 tap "ktr0731/evans"
 
 # CLI tools
+brew "ast-grep"
 brew "atuin"
 brew "awscli"
 brew "bat"
