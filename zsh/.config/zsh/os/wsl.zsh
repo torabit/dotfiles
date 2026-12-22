@@ -16,3 +16,7 @@ _title_precmd() { print -P -n '\e]2;%~\a' }
 _title_preexec() { print -P -n '\e]2;%~ | '"${1%% *}"'\a' }
 add-zsh-hook precmd _title_precmd
 add-zsh-hook preexec _title_preexec
+
+# git の ssh は Windows の ssh.exe に任せ、鍵を 1Password のエージェントから取る。
+# WSL には秘密鍵を置かない。
+export GIT_SSH_COMMAND=/mnt/c/Windows/System32/OpenSSH/ssh.exe
