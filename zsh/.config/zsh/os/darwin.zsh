@@ -8,3 +8,16 @@ case ":$PATH:" in
 esac
 
 alias clip='pbcopy'
+
+# Dock を実質非表示にする。autohide-delay を 100 秒にして、ポインタを当てても出てこないようにする
+dock-hide() {
+  defaults write com.apple.dock autohide -bool true
+  defaults write com.apple.dock autohide-delay -float 100
+  killall Dock
+}
+
+# dock-hide を取り消して、既定の表示に戻す
+dock-show() {
+  defaults delete com.apple.dock autohide-delay
+  killall Dock
+}
