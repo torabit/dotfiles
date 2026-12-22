@@ -4,8 +4,8 @@
 #
 # output は生成物であり、dotfiles リポジトリには置かない。リンクもコミットもしない。
 #
-# macOS、Linux、WSL で 1 つの config を共有する。rex は macOS だけ、rio は WSL
-# だけのツールなので platforms で絞る。platforms の無い target は全マシンで動く。
+# macOS、Linux、WSL で 1 つの config を共有する。rex は macOS だけ、rex-windows は WSL
+# だけの target なので platforms で絞る。platforms の無い target は全マシンで動く。
 # platforms は vanadis 0.5.0 以降が読む。0.4 以前は未知のキーとして config ごと拒否する。
 
 # vanadis apply --variant dark が引く表。テーマ名を直に書く場合は要らない。
@@ -96,16 +96,10 @@ name = "variant"
 template = "templates/zsh/variant.in"
 output = "~/.config/zsh/variant"
 
-# WSL 固有。Rio は Windows ネイティブアプリで Windows 側のファイルを読む。手書きの
-# rio/config.toml が theme = "vanadis" でこれを引く。生成物は色だけ。
-#
-# ここへ書くだけでは Rio に届かない。rio-sync が theme と config.toml を
-# %LOCALAPPDATA%\rio\ へ送る。theme を先、config.toml を後に置くのは Rio の監視が
-# %LOCALAPPDATA%\rio 直下しか見ておらず (RecursiveMode::NonRecursive)、themes/ の中を
-# 書いても発火しないため。config.toml を置き直すことが発火を兼ねる。
+# Windows 版 Rex。macOS 版と違い palette をファイルから読める。rex-sync が Windows 側へ送る。
 [[targets]]
-name = "rio"
-template = "templates/rio/theme.toml.in"
-output = "~/.config/rio/themes/vanadis.toml"
-reload = ["rio-sync"]
+name = "rex-windows"
+template = "templates/rex/palette.ini.in"
+output = "~/.config/rex-windows/palettes/vanadis.ini"
+reload = ["rex-sync"]
 platforms = ["wsl"]

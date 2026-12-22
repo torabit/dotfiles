@@ -45,6 +45,7 @@
 # ── macOS ───────────────────────────────────────────────────
 
 # Rex の client。Linux は server を動かす予定で、設定はまだ無い。
+# WSL では Windows 版 Rex を使い、rex-sync が init.lua を Windows 側へコピーする。
 [rex.files]
 "rex/.config/rex" = { target = "~/.config/rex", type = "symbolic", recurse = true }
 
@@ -54,7 +55,7 @@
 
 # ── WSL ─────────────────────────────────────────────────────
 
-# Windows 側を触るスクリプト。rio-sync は vanadis の rio target が reload で呼ぶ。
+# Windows 側を触るスクリプト。rex-sync は vanadis の rex-windows target が reload で呼ぶ。
 [bin-wsl.files]
 "bin-wsl/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
 

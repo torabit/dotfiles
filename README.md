@@ -35,8 +35,9 @@ On WSL, enable the theme follower once: `systemctl --user enable --now heimdallr
 | Brewfile | `if OS.mac?` / `if OS.linux?` / `if wsl` blocks |
 | Values that differ per machine | `~/.zshrc.local`, `~/.zprofile.local`, `~/.zshenv.local` |
 
-Rio (WSL) is a Windows app. `rio/config.toml` is not linked by dotter; `rio-sync` copies it
-to `%LOCALAPPDATA%\rio\`. See `docs/COLORS.md`.
+On WSL the terminal is Rex for Windows, a Windows app. `rex/windows/config.ini` and
+`rex/.config/rex/init.lua` are not linked by dotter; `rex-sync` copies them to the Windows side.
+See `docs/COLORS.md`.
 
 Colors are generated from a single palette by [vanadis](https://github.com/torabit/vanadis).
 Generated files are not committed, so run `vanadis apply` once after `dotter deploy`.

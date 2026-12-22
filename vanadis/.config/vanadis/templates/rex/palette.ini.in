@@ -1,0 +1,28 @@
+# 生成物。編集は vanadis の templates/rex/palette.ini.in を直す。
+
+name                          = Vanadis
+background                    = {{role.bg}}
+foreground                    = {{role.fg}}
+cursor                        = {{role.fg}}
+cursor_text                   = {{role.bg}}
+accent_color                  = {{role.accent}}
+terminal_selection_background = {{role.fg}}
+terminal_selection_foreground = {{role.bg}}
+
+# ANSI 16 色。PaperColor は ANSI スロットの意味を守らないため role ではなく ansi で参照する
+colors[0]  = {{ansi.0}}
+colors[1]  = {{ansi.1}}
+colors[2]  = {{ansi.2}}
+colors[3]  = {{ansi.3}}
+colors[4]  = {{ansi.4}}
+colors[5]  = {{ansi.5}}
+colors[6]  = {{ansi.6}}
+colors[7]  = {{ansi.7}}
+colors[8]  = {{ansi.8}}
+colors[9]  = {{ansi.9}}
+colors[10] = {{ansi.10}}
+colors[11] = {{ansi.11}}
+colors[12] = {{ansi.12}}
+colors[13] = {{ansi.13}}
+colors[14] = {{ansi.14}}
+colors[15] = {{ansi.15}}

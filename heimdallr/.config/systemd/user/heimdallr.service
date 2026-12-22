@@ -5,7 +5,7 @@ Description=Follow the system light/dark theme
 # heimdallr の README にある unit との違いは PATH と ExecStart の 2 行。
 #
 # systemd の user PATH は素のシステム既定で、reload 先が住むディレクトリがどれも入って
-# いない。vanadis と heimdallr は mise、bat は linuxbrew、rio-sync は
+# いない。vanadis と heimdallr は mise、bat は linuxbrew、rex-sync は
 # ~/.local/bin。無いと unit は active のまま apply が毎回 `sh: 1: vanadis: not found`
 # で落ちる。heimdallr は失敗した on-change を報告して監視を続けるので unit は落ちず、
 # `journalctl --user -u` にも出ない。identifier で見ないと見えない。

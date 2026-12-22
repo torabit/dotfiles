@@ -155,8 +155,8 @@ alias vim='nvim'
 alias dot='cd $(ghq root)/github.com/torabit/dotfiles'
 alias clearbuff="clear && printf '\e[3J'"
 # 端末で画像を見る。-f symbols を明示して、端末を変えても挙動が変わらないようにする。
-# 既定の auto は端末の申告で sixel などを選ぶが、Windows 版 Rio は sixel を描画しない
-# (raphamorim/rio#729) し、Alacritty は画像プロトコルを実装していない。文字で描くので粗い。
+# 既定の auto は端末の申告で sixel などを選ぶが、Windows 版 Rex で画像プロトコルが
+# 使えるかは未確認。文字で描くので粗い。
 alias img='chafa -f symbols'
 # clip は OS ごとに zsh/os/<os>.zsh が定義する。
 

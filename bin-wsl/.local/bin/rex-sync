@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+#
+# Windows 版 Rex の init.lua、config.ini、palette を Windows 側へコピーし、
+# server に init.lua を読み直させる。
+#
+# symlink を使わないのは、WSL 起動前は Windows 側から \\wsl.localhost\... を
+# 解決できず、Rex が設定を読めないため。
+
+set -euo pipefail
+
+# dotter の symlink 経由で呼ばれるので実体を辿る。bin-wsl/.local/bin から 3 つ上がリポジトリ。
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+repo="$(cd "$(dirname "${self}")/../../.." && pwd)"
+
+init_src="${repo}/rex/.config/rex/init.lua"
+config_src="${repo}/rex/windows/config.ini"
+palette_src="${HOME}/.config/rex-windows/palettes/vanadis.ini"
+
+for src in "${init_src}" "${config_src}" "${palette_src}"; do
+  if [[ ! -f "${src}" ]]; then
+    echo "error: ファイルが見つかりません: ${src}" >&2
+    [[ "${src}" == "${palette_src}" ]] && echo "hint: vanadis apply を先に実行する" >&2
+    exit 1
+  fi
+done
+
+cmd_exe="/mnt/c/Windows/System32/cmd.exe"
+if [[ ! -x "${cmd_exe}" ]]; then
+  cmd_exe="$(command -v cmd.exe || true)"
+fi
+if [[ -z "${cmd_exe}" ]]; then
+  echo "error: cmd.exe が見つかりません。WSL 上で実行してください。" >&2
+  exit 1
+fi
+
+# cwd が UNC パスだと cmd.exe が警告を出すため /mnt/c で実行する。
+win_env() {
+  local value
+  value="$(cd /mnt/c && "${cmd_exe}" /c "echo %$1%" 2>/dev/null | tr -d '\r\n')"
+  if [[ -z "${value}" || "${value}" == "%$1%" ]]; then
+    echo "error: %$1% を解決できませんでした。" >&2
+    exit 1
+  fi
+  wslpath -u "${value}"
+}
+
+appdata="$(win_env APPDATA)"
+app_dir="$(win_env LOCALAPPDATA)/Superlogical/Rex"
+rex_exe="${app_dir}/bin/rex.exe"
+
+if [[ ! -x "${rex_exe}" ]]; then
+  echo "error: Rex がインストールされていません: ${rex_exe}" >&2
+  exit 1
+fi
+
+sync_one() {
+  local src="$1" dest="$2"
+
+  mkdir -p "$(dirname "${dest}")"
+  cp -f "${src}" "${dest}"
+
+  if ! diff -q "${src}" "${dest}" >/dev/null; then
+    echo "error: コピー後の内容が一致しません: ${dest}" >&2
+    exit 1
+  fi
+
+  echo "synced: ${src}"
+  echo "     -> ${dest}"
+}
+
+sync_one "${init_src}" "${appdata}/rex/init.lua"
+sync_one "${palette_src}" "${app_dir}/palettes/vanadis.ini"
+sync_one "${config_src}" "${app_dir}/config.ini"
+
+# server が起動していないときは起こさない。
+(cd /mnt/c && "${rex_exe}" --autostart=false config reload) \
+  || echo "info: Rex の server が起動していないので reload を省いた"
