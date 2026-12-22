@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# WSL から Windows 版 Rex の CLI を呼ぶ。Claude Code の hook と orchestrate skill が
+# `rex` の名前で呼ぶので、rex.exe をその名前で PATH に置く。
+#
+# 相手は Windows のプロセスなので、-c に渡すパスと -- の後のコマンドは Windows の側で
+# 解釈される。WSL のコマンドを新しいタブで動かすときは wsl.exe を挟む。
+
+set -euo pipefail
+
+# hook のたびに呼ばれるので、%LOCALAPPDATA% を cmd.exe に聞かずに glob で探す。
+shopt -s nullglob
+candidates=(/mnt/c/Users/*/AppData/Local/Superlogical/Rex/bin/rex.exe)
+
+if [[ ${#candidates[@]} -eq 0 ]]; then
+  echo "error: Windows 版 Rex が見つかりません。" >&2
+  exit 127
+fi
+
+exec "${candidates[0]}" "$@"
