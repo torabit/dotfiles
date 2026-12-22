@@ -30,5 +30,8 @@ rex.bind("ctrl+alt+shift+j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+alt+shift+k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+alt+shift+l", "pane.focus", { direction = "right" })
 
+-- Session switcher, like tmux's prefix s.
+rex.bind("ctrl+a>s", "session.switch")
+
 -- Remote hosts. The ssh key comes from each machine's ssh agent (1Password on Windows).
 rex.host { label = "lura", endpoints = { "ssh://lura@100.112.120.64" } }
