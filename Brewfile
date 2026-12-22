@@ -80,6 +80,7 @@ if OS.mac?
   cask "gcloud-cli"
   cask "gitify"
   cask "google-chrome"
+  cask "homerow"
   cask "hyperkey"
   cask "macskk"
   cask "obsidian"
