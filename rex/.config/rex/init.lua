@@ -1,5 +1,3 @@
--- Migrated from Herdr (~/.config/herdr/config.toml). Prefix: ctrl+a.
-
 -- Pass the prefix through to programs that use ctrl+a themselves.
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 
