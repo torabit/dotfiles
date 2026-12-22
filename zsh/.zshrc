@@ -191,3 +191,4 @@ function cclaude() {
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[atuin] )) && eval "$(atuin init zsh)"
+(( $+commands[wt] )) && eval "$(wt config shell init zsh)"

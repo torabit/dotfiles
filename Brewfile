@@ -33,6 +33,7 @@ brew "starship"
 brew "tree"
 brew "typos-cli"
 brew "watch"
+brew "worktrunk"
 brew "zoxide"
 
 # Zsh plugins
