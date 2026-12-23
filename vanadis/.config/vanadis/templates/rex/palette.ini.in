@@ -6,8 +6,8 @@ foreground                    = {{role.fg}}
 cursor                        = {{role.fg}}
 cursor_text                   = {{role.bg}}
 accent_color                  = {{role.accent}}
-terminal_selection_background = {{role.fg}}
-terminal_selection_foreground = {{role.bg}}
+terminal_selection_background = {{role.selection-bg}}
+terminal_selection_foreground = {{role.fg}}
 
 # ANSI 16 色。PaperColor は ANSI スロットの意味を守らないため role ではなく ansi で参照する
 colors[0]  = {{ansi.0}}
