@@ -35,3 +35,53 @@ rex.bind("ctrl+a>s", "session.switch")
 
 -- Remote hosts. The ssh key comes from each machine's ssh agent (1Password on Windows).
 rex.host { label = "lura", endpoints = { "ssh://lura@100.112.120.64" } }
+
+-- エージェントの一覧 (rexboard) を浮かせて開閉する。
+-- action は client 側の設定で動き、rexboard はセッションのある host で動くので、
+-- パスは host の shell に解決させる。
+local rexboard_label = "rexboard-popup"
+
+rex.action {
+  name = "rexboard",
+  title = "Toggle rexboard",
+  run = function(ctx)
+    local view, err = rex.session.view {}
+    if view == nil then error(err, 0) end
+
+    local current
+    for _, window in ipairs(view.windows or {}) do
+      for _, layer in ipairs(window.layers or {}) do
+        for _, block in ipairs(layer.blocks or {}) do
+          if block.block_id == ctx.block_id then current = window end
+        end
+      end
+    end
+    if current == nil then error("rexboard: the pane is in no window", 0) end
+
+    for _, layer in ipairs(current.layers or {}) do
+      for _, block in ipairs(layer.blocks or {}) do
+        if block.label == rexboard_label then
+          local _, failed = rex.session.close_layer { layer_id = layer.layer_id }
+          if failed ~= nil then error(failed, 0) end
+          return
+        end
+      end
+    end
+
+    local _, failed = rex.session.new_layer {
+      window_id = current.window_id,
+      bounds = { 0.2, 0.15, 0.6, 0.4 },
+      focus = true,
+      layout = rex.layout.block {
+        flavor = "com.superlogical.terminal.shell",
+        label = rexboard_label,
+        options = {
+          command = { "sh", "-c", 'exec "$HOME/.local/bin/rexboard" board --once' },
+          shell = "none",
+        },
+      },
+    }
+    if failed ~= nil then error(failed, 0) end
+  end,
+}
+rex.bind("ctrl+a>b", "rexboard")
