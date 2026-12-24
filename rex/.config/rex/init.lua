@@ -24,11 +24,11 @@ rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
 
--- ctrl+alt+shift は Hyperkey が送る修飾キー (Include shift を on、Command を off)。
-rex.bind("ctrl+alt+shift+h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+alt+shift+j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+alt+shift+k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+alt+shift+l", "pane.focus", { direction = "right" })
+-- Hyper は cmd も含めて届く。Homerow と Tinycast のショートカットも同じ 4 つの修飾キーで登録している。
+rex.bind("ctrl+alt+shift+cmd+h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+alt+shift+cmd+j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+alt+shift+cmd+k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+alt+shift+cmd+l", "pane.focus", { direction = "right" })
 
 -- Session switcher, like tmux's prefix s.
 rex.bind("ctrl+a>s", "session.switch")
