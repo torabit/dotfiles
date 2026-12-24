@@ -40,6 +40,17 @@ rex.host { label = "lura", endpoints = { "ssh://lura@100.112.120.64" } }
 -- action は client 側の設定で動き、rexboard はセッションのある host で動くので、
 -- パスは host の shell に解決させる。
 local rexboard_label = "rexboard-popup"
+-- 移動に失敗すると board はすぐ終わる。エラーを読めるように、Enter を押すまで閉じない。
+local rexboard_run = [[
+err=$(mktemp)
+"$HOME/.local/bin/rexboard" board --once 2>"$err"
+if [ -s "$err" ]; then
+  cat "$err"
+  printf '\npress enter to close '
+  read -r _
+fi
+rm -f "$err"
+]]
 
 rex.action {
   name = "rexboard",
@@ -76,7 +87,7 @@ rex.action {
         flavor = "com.superlogical.terminal.shell",
         label = rexboard_label,
         options = {
-          command = { "sh", "-c", 'exec "$HOME/.local/bin/rexboard" board --once' },
+          command = { "sh", "-c", rexboard_run },
           shell = "none",
         },
       },
