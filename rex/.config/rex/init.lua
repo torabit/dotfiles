@@ -52,6 +52,29 @@ fi
 rm -f "$err"
 ]]
 
+-- 手元のサーバーにつながっているアプリのラベルを返す。引けなければ nil。
+-- action の中の rex.call はセッションのある host に飛ぶので、手元には CLI で聞く。
+-- アプリが起動したサーバーの PATH には rex が無いことがあるので、置き場所も試す。
+local function app_label(client_id)
+  if client_id == nil then return nil end
+  local bins = { "rex", "/opt/homebrew/bin/rex" }
+  local local_app_data = os.getenv("LOCALAPPDATA")
+  if local_app_data ~= nil then
+    table.insert(bins, 1, local_app_data .. "\\Superlogical\\Rex\\bin\\rex.exe")
+  end
+  for _, bin in ipairs(bins) do
+    local result = rex.exec({ bin, "client", "ls", "--json" }, { timeout = 5 })
+    if result ~= nil and result.ok then
+      local listed = rex.json.decode(result.stdout) or {}
+      for _, client in ipairs(listed.clients or {}) do
+        if client.client_id == client_id then return client.info and client.info.label end
+      end
+      return nil
+    end
+  end
+  return nil
+end
+
 rex.action {
   name = "rexboard",
   title = "Toggle rexboard",
@@ -79,6 +102,14 @@ rex.action {
       end
     end
 
+    -- 1 つの host に Mac と Windows のアプリが同時につながると、rexboard は移動先のアプリを決められない。
+    -- キーを押したアプリを渡す。client_id はサーバーごとに違い、リモートの host では通じないので、ラベルで渡す。
+    local command = { "sh", "-c", rexboard_run }
+    local label = app_label(ctx.client_id)
+    if label ~= nil then
+      command = { "env", "REX_CLIENT=" .. label, "sh", "-c", rexboard_run }
+    end
+
     local _, failed = rex.session.new_layer {
       window_id = current.window_id,
       bounds = { 0.2, 0.15, 0.6, 0.4 },
@@ -87,7 +118,7 @@ rex.action {
         flavor = "com.superlogical.terminal.shell",
         label = rexboard_label,
         options = {
-          command = { "sh", "-c", rexboard_run },
+          command = command,
           shell = "none",
         },
       },
