@@ -1,0 +1,9 @@
+[Unit]
+Description=ai-x1-pro の日次パフォーマンスレポートを Slack へ送る
+Documentation=file:///home/lura/.local/bin/perf-report.sh
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/perf-report-notify.sh
+# curl 側が --retry 3 --retry-delay 10 を持つので、既定の 90s では足りないことがある。
+TimeoutStartSec=300

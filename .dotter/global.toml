@@ -68,3 +68,13 @@
 [vault-backup.files]
 "vault-backup/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
 "vault-backup/.config/systemd/user" = { target = "~/.config/systemd/user", type = "symbolic", recurse = true }
+
+# ── Linux サーバー ──────────────────────────────────────────
+
+# サーバーの状態を Slack へ送る timer。perf-report は毎朝の要約、health-check は異常と復旧だけを送る。
+# webhook の URL は ~/.config/perf-report/env に置き、ここには入れない。timer の有効化は手で行う。
+# 20record は smartd が root で呼ぶので、リンクではなく /etc/smartmontools/run.d へコピーして使う。
+[server-monitor.files]
+"server-monitor/.local/bin" = { target = "~/.local/bin", type = "symbolic", recurse = true }
+"server-monitor/.local/share/health-check" = { target = "~/.local/share/health-check", type = "symbolic", recurse = true }
+"server-monitor/.config/systemd/user" = { target = "~/.config/systemd/user", type = "symbolic", recurse = true }

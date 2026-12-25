@@ -1,0 +1,8 @@
+#!/bin/sh -e
+# smartd の警告を記録する。lura の health-check.sh が読んで Slack へ送る。
+# 対処が済んだら /var/lib/smart-alert/alert を消すと、復旧として通知される。
+dir="${SMART_ALERT_DIR:-/var/lib/smart-alert}"
+mkdir -p "$dir"
+chmod 755 "$dir"
+printf '%s %s\n' "$(date '+%F %T')" "$(printf '%s' "${SMARTD_MESSAGE:-詳細なし}" | tr '\n' ' ')" >>"$dir/alert"
+chmod 644 "$dir/alert"

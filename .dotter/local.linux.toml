@@ -1,2 +1,2 @@
 # ネイティブ Linux 用。cp .dotter/local.linux.toml .dotter/local.toml してから dotter deploy -y する。
-packages = ["zsh", "git", "bin", "btop", "lazygit", "mise", "neovim", "vanadis"]
+packages = ["zsh", "git", "bin", "btop", "lazygit", "mise", "neovim", "vanadis", "server-monitor"]

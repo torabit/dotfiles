@@ -1,0 +1,7 @@
+[Unit]
+Description=サーバーの異常を調べ、状態が変わったときだけ Slack へ送る
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/health-check.sh
+TimeoutStartSec=300

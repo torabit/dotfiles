@@ -1,0 +1,11 @@
+[Unit]
+Description=毎朝 8:00 に日次パフォーマンスレポートを送る
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+# 8:00 に電源が入っていなかった場合、起動後に取りこぼしを流す。
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

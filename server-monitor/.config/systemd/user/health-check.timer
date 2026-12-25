@@ -1,0 +1,11 @@
+[Unit]
+Description=15 分ごとに health-check を実行する
+
+[Timer]
+# 起動直後はコンテナが立ち上がりきっていないので 5 分待つ。
+OnStartupSec=5min
+OnUnitActiveSec=15min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
